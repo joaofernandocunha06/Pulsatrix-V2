@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import '_custom_widgets.dart';
+
+// ---------------------- DECLARAÇÃO HOMEPAGE ----------------------------------
+class MyHomePage extends StatefulWidget{
+  const MyHomePage({super.key});
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+// ---------------------------- STATE HOMEPAGE ---------------------------------
+class _MyHomePageState extends State<MyHomePage> {
+
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Welcome to Pulsatrix"),
+      ),
+      body: SizedBox.expand(
+        child:
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.indigo,
+                  Colors.blue
+                ]
+              ),
+            ),
+            child:
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Padding(padding: EdgeInsets.all(10), child: Text("número: $count", style: TextStyle(color: Colors.white),)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        BlueButton(
+                          height: 100,
+                          width: 50,
+                          padding: 20,
+                          onPressed: () => setState(() {
+                            count++;
+                          })
+                        )
+                      ]
+                    )
+                  ],
+                ),
+            ),
+        ),
+    );
+  }
+}
