@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 import '_custom_widgets.dart';
+import 'dart:io';
 
 // ---------------------- DECLARAÇÃO HOMEPAGE ----------------------------------
 class MyHomePage extends StatefulWidget{
