@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:flutter/material.dart';
 import '_custom_widgets.dart';
+import 'methods.dart';
 import 'dart:io';
 
-// ---------------------- DECLARAÇÃO HOMEPAGE ----------------------------------
+// ------------------------- DECLARAÇÃO HOMEPAGE -------------------------------
 class MyHomePage extends StatefulWidget{
   const MyHomePage({super.key});
 
@@ -13,8 +14,16 @@ class MyHomePage extends StatefulWidget{
 
 // ---------------------------- STATE HOMEPAGE ---------------------------------
 class _MyHomePageState extends State<MyHomePage> {
+  Storage storage = Storage();
+  String text = "Nada";
 
-  int count = 0;
+  Future<void> atualizarArquivo() async {
+    await storage.writeData("Olá do arquivo");
+    final conteudo = await storage.readData();
+    setState(() {
+      text = conteudo;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +48,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Padding(padding: EdgeInsets.all(10), child: Text("número: $count", style: TextStyle(color: Colors.white),)),
+                    Padding(padding: EdgeInsets.all(10), child: Text(text, style: TextStyle(color: Colors.white),)),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -47,9 +56,7 @@ class _MyHomePageState extends State<MyHomePage> {
                           height: 100,
                           width: 50,
                           padding: 20,
-                          onPressed: () => setState(() {
-                            count++;
-                          })
+                          onPressed: atualizarArquivo
                         )
                       ]
                     )

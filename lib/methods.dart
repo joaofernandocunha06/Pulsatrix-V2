@@ -20,7 +20,6 @@ class Storage {
     try {
       final file = await localFile;
       String body = await file.readAsString();
-
       return body;
     }
 
